@@ -8,7 +8,7 @@ class LonjaListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6F9),
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text('LA LONJA', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         backgroundColor: const Color(0xFF131A26),
@@ -26,7 +26,6 @@ class LonjaListScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final captura = mockCapturas[index];
 
-          // Obtenemos los datos relacionados usando los métodos planos
           final pescado = obtenerPescadoPorId(captura.tipoPescadoId);
           final barco = obtenerBarcoPorId(captura.barcoId);
 
