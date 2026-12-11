@@ -71,11 +71,7 @@ class _TermsConditionsState extends State<TermsConditions> {
         actions: [
           // Muestra el botón con icono gamepad solo al llegar al final del texto
           if (_alFinal)
-            IconButton(
-              icon: const Icon(
-                Icons.gamepad,
-                color: Color.fromRGBO(239, 56, 103, 1),
-              ),
+            IconButton(icon: const Icon(Icons.gamepad, color: Color.fromRGBO(239, 56, 103, 1),),
               onPressed: () {
                 Navigator.push(
                   context,

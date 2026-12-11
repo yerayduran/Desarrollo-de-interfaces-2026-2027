@@ -9,6 +9,7 @@
  */
 import 'package:flutter/material.dart';
 import 'data/data_avatar.dart';
+import 'opponents.dart';
 
 class SelectAvatar extends StatefulWidget {
   final int numRivales;
@@ -49,7 +50,9 @@ class _SelectAvatarState extends State<SelectAvatar> {
       child: Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: seleccionado ? const Color.fromRGBO(176, 32, 77, 1) : const Color.fromRGBO(14, 83, 98, 1),
+          color: seleccionado
+              ? const Color.fromRGBO(176, 32, 77, 1)
+              : const Color.fromRGBO(14, 83, 98, 1),
         ),
         alignment: Alignment.center,
         child: Image.asset(
@@ -78,7 +81,17 @@ class _SelectAvatarState extends State<SelectAvatar> {
           IconButton(
             icon: const Icon(Icons.sports_mma, size: 35, color: Colors.white),
             onPressed: () {
-              // Sin navegación a opponents por ahora
+              if (_idSeleccionado != null) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => Opponents(
+                      avatarElegidoId: _idSeleccionado!,
+                      numRivales: widget.numRivales,
+                    ),
+                  ),
+                );
+              }
             },
           ),
         ],
