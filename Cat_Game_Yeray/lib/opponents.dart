@@ -11,6 +11,7 @@
  */
 import 'package:flutter/material.dart';
 import 'data/data_avatar.dart';
+import 'glass_tile_game.dart';
 
 class Opponents extends StatefulWidget {
   final int avatarElegidoId;
@@ -145,20 +146,18 @@ class _OpponentsState extends State<Opponents> {
       // Cabecera con color primario, título centrado, volver y contador
       appBar: AppBar(
         backgroundColor: const Color.fromRGBO(176, 32, 77, 1),
-        foregroundColor: Colors.white,
         centerTitle: true,
-        title: const Text('Choose your opponents'),
+        title: const Text('Choose your opponents', style: TextStyle(color: Colors.white),),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
           Center(
             child: Padding(
               padding: const EdgeInsets.only(right: 12),
-              child: Text(
-                '${_elegidos.length}/${widget.numRivales}',
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              child: Text('${_elegidos.length}/${widget.numRivales}',
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
               ),
             ),
           ),
@@ -179,7 +178,12 @@ class _OpponentsState extends State<Opponents> {
           const SizedBox(height: 20),
           if (completo)
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => GlassTileGame(avatarElegidoId: widget.avatarElegidoId, numRivales: _elegidos.length,)),
+                );
+              },
               child: const Text('Here we Go!!!'),
             ),
         ],
