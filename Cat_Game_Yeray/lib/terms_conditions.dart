@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_lorem/flutter_lorem.dart';
 import 'data/data_avatar.dart';
+import 'select_avatar.dart';
 
 class TermsConditions extends StatefulWidget {
   const TermsConditions({super.key});
@@ -49,15 +50,20 @@ class _TermsConditionsState extends State<TermsConditions> {
   @override
   Widget build(BuildContext context) {
     // Calcula el máximo de rivales según los datos disponibles
-    final int maxRivales = DataAvatar.rawData.length;
+    final int maxRivales =
+    (DataAvatar.rawData.length - 1) > 1 ? (DataAvatar.rawData.length - 1) : 1;
     if (_rivales > maxRivales) _rivales = maxRivales.toDouble();
 
     return Scaffold(
+      backgroundColor: Colors.grey[300],
       // Cabecera con color de fondo, título centrado y botón de retroceso
       appBar: AppBar(
-        backgroundColor: Color.fromRGBO(176, 32, 77,1),
+        backgroundColor: const Color.fromRGBO(176, 32, 77, 1),
         centerTitle: true,
-        title: const Text('Terminos y condiciones', style: TextStyle(color: Colors.white)),
+        title: const Text(
+          'Terminos y condiciones',
+          style: TextStyle(color: Colors.white),
+        ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
@@ -65,8 +71,19 @@ class _TermsConditionsState extends State<TermsConditions> {
         actions: [
           // Muestra el botón con icono gamepad solo al llegar al final del texto
           if (_alFinal)
-            IconButton(icon: const Icon(Icons.gamepad, color: Color.fromRGBO(239, 56, 103, 1),),
-              onPressed: () {},
+            IconButton(
+              icon: const Icon(
+                Icons.gamepad,
+                color: Color.fromRGBO(239, 56, 103, 1),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SelectAvatar(numRivales: _rivales.toInt()),
+                  ),
+                );
+              },
             ),
         ],
       ),
